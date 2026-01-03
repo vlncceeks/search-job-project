@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    {% block title %}<title>Главная страница</title>{% endblock %}
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link
+      rel="stylesheet"
+      href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" />
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+
+    {% block extra_css %}{% endblock %}
+
+    <!-- Добавление дополнительного статического CSS файла
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}" /> -->
+  </head>
+
+  <body>
+    <!-- Хедер -->
+    <header class="bg-white py-3 shadow-sm mb-4">
+        <div class="container d-flex justify-content-between align-items-center">
+            <div>
+                <a href="/" class="navbar-brand fw-bold fs-4">Поиск работы</a>
+            </div>
+
+            <div class="nav">
+                <div>
+                    {% if user.is_authenticated %}
+                        <a href="{% url 'users:profile' %}" class="btn btn-outline-primary btn-sm">Профиль</a>
+                    {% if user.role == "candidate" %}
+                        <a href="{% url 'home' %}" class="btn btn-outline-secondary btn-sm">Вакансии</a>
+                    {% elif user.role == "employer" %}
+                        <a href="{% url 'resumes:resumes' %}" class="btn btn-outline-secondary btn-sm">Резюме</a>
+                    {% elif user.role == "admin" %}
+                        <a href="{% url 'home' %}" class="btn btn-outline-secondary btn-sm">Вакансии</a>
+                        <a href="{% url 'resumes:resumes' %}" class="btn btn-outline-secondary btn-sm">Резюме</a>
+                    {% endif %}
+                </div>
+                
+                <div>
+                  <form action="{% url 'users:logout' %}" method="post">
+                      {% csrf_token %}
+                      <button type="submit" class="btn btn-danger btn-sm">Выход</button>
+                  </form>
+                </div>
+                <div>
+                    {% else %}
+                        <a href="{% url 'users:register' %}" class="btn btn-primary btn-sm">Регистрация</a>
+                        <a href="{% url 'users:login' %}" class="btn btn-outline-primary btn-sm">Вход</a>
+                    {% endif %}
+                </div>
+                
+            </div>
+        </div>
+    </header>
+
+    <!-- Основной контент -->
+    <main class="container mb-5">
+        {% block content %}
+        {% endblock %}
+    </main>
+    {% block extra_js %}{% endblock %}
+  </body>
+</html>
+<style>
+        body {
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .ms-3 {
+          max-width: 70px;
+          max-height: 30px;
+        }
+        .nav {
+          display: flex;
+          flex-direction: row;
+        }
+
+
+        main {
+            padding-top: 20px;
+        }
+
+        .card {
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        img.rounded-circle {
+            object-fit: cover;
+        }
+    </style>

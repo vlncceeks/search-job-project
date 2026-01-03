@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block content %}
+
+    <h1>{{ resume.desired_position }}</h1>
+
+    {% if resume.photo_image %}
+        <img src="{{ resume.photo_image.url }}" alt="Фото резюме" width="150">
+    {% endif %}
+
+    <p><strong>Опыт:</strong> {{ resume.experience|linebreaks }}</p>
+    <p><strong>Профессиональное образование:</strong> {{ resume.education|linebreaks }}</p>
+
+    {% if resume.salary_expectation %}
+        <p><strong>Ожидаемая зарплата:</strong> {{ resume.salary_expectation }} ₽</p>
+    {% endif %}
+
+    <h3>Навыки:</h3>
+    {% if resume.resume_skills.all %}
+        <ul>
+        {% for skill_relation in resume.resume_skills.all %}
+            <li>{{ skill_relation.skill.name }}</li>
+        {% endfor %}
+        </ul>
+    {% else %}
+        <p>Навыки не указаны.</p>
+    {% endif %}
+
+    <p><strong>Пользователь:</strong> {{ resume.user.full_name }} ({{ resume.user.get_role_display }})</p>
+
+    {% if resume.user == request.user %}
+        <div class="mt-2 d-flex gap-2">
+            <a href="{% url 'resumes:resume_edit' resume.id %}"
+                   class="btn btn-sm btn-outline-primary">
+                Изменить
+            </a>
+
+            <a href="{% url 'resumes:resume_delete' resume.id %}"
+                   class="btn btn-sm btn-outline-danger">
+                Удалить
+            </a>
+        </div>
+    {% endif %}
+
+{% endblock %}

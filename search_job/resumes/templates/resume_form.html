@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center mt-4">
+    <div class="col-md-8 col-lg-6">
+        <div class="card shadow-sm">
+            <div class="card-body">
+
+                <h3 class="mb-4 text-center">{{ title }}</h3>
+
+                <form method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+
+                    <div class="mb-3">
+                        <label class="form-label">Желаемая должность</label>
+                        {{ form.desired_position }}
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Опыт работы</label>
+                        {{ form.experience }}
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Образование</label>
+                        {{ form.education }}
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Ожидаемая зарплата</label>
+                        {{ form.salary_expectation }}
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Фото</label>
+                        {{ form.photo_image }}
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">Навыки</label>
+                        {{ form.skills }}
+                    </div>
+
+                    <div class="d-flex justify-content-between">
+                        <a href="{% url 'users:profile' %}" class="btn btn-outline-secondary">
+                            Отмена
+                        </a>
+                        <button type="submit" class="btn btn-primary">
+                            Сохранить
+                        </button>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+
+{% block extra_css %}
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet">
+{% endblock %}
+
+
+{% block extra_js %}
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+
+<script>
+    $(document).ready(function () {
+        $('.select2').select2({
+            placeholder: "Выберите навыки",
+            allowClear: true,
+            width: '100%'
+        });
+    });
+</script>
+{% endblock %}

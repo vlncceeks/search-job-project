@@ -1,0 +1,23 @@
+{% if resumes %}
+        <ul>
+        {% for resume in resumes %}
+            <li style="margin-bottom: 20px; border-bottom: 1px solid #ccc; padding-bottom: 10px;">
+                <h3>
+                    <a href="{% url 'resumes:resume_detail' resume.id %}">
+                        {{ resume.desired_position }}
+                    </a>
+                </h3>
+                <p>Опыт: {{ resume.experience|truncatewords:20 }}</p>
+                <p>Профессиональное образование: {{ resume.education|truncatewords:20 }}</p>
+                {% if resume.salary_expectation %}
+                    <p>Зарплата: {{ resume.salary_expectation }} ₽</p>
+                {% endif %}
+                {% if resume.photo_image %}
+                    <img src="{{ resume.photo_image.url }}" alt="Фото резюме" width="100">
+                {% endif %}
+            </li>
+        {% endfor %}
+        </ul>
+    {% else %}
+        <p>Резюме пока нет.</p>
+    {% endif %}

@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+    <div class="container mt-4">
+        <div class="card" style="max-width: 500px;">
+            <div class="row g-0 align-items-center">
+                {% if user.avatar_image %}
+                <div class="col-md-4 text-center p-2">
+                    <img src="{{ user.avatar_image.url }}" class="img-fluid rounded-circle" alt="Аватар" style="max-width: 120px;">
+                </div>
+                {% endif %}
+                <div class="col-md-8">
+                    <div class="card-body">
+                        <h4 class="card-title">{{ user.full_name }}</h4>
+                        <p class="card-text mb-1"><strong>Почта:</strong> {{ user.email }}</p>
+                        <p class="card-text"><strong>Роль:</strong> {{ user.get_role_display }}</p>
+                        <a href="{% url 'users:edit_profile' %}" class="btn btn-primary btn-sm mt-2">Изменить профиль</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% if user.role == "candidate" %}
+        <div class="container mt-4">
+            <a href="{% url 'resumes:resume_create' %}" class="btn btn-primary btn-sm mt-2">Создать резюме</a>
+            <h2>Ваши резюме:</h2>
+            {% include "_resume_list.html" with resumes=resumes %}
+        </div>
+    {% endif %}
+
+{% endblock %}
+<style>
+        
+</style>
